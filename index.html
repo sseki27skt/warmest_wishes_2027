@@ -14,19 +14,31 @@
     <style>
         /* Base Settings */
         :root {
+            /* --- 全体背景・イントロ画面 (Background & Intro Overlay) --- */
+            --bg-color: #ACD7E7;
+            --intro-bg-color: #882426;
+
+            /* --- 手紙領域配色 (Letter Area Theme - 2027年配色変更対象) --- */
+            --letter-frame-color: #b2ab90; /* カード表紙枠・見開き背景・封筒フラップ枠線 */
+            --border-blue-gray: var(--letter-frame-color); /* 後方互換エイリアス */
+            --card-white: #FDFBF7;         /* 手紙の紙面色・額縁マット色 */
+            --message-text-color: #555555; /* 見開きメッセージ本文色 */
+
+            /* --- ゴールド装飾 (Gold Accents) --- */
             --gold: #C5A059;
             --gold-light: #E6C888;
-            --gold-pale: #DBC4A0; /* Less saturated, softer gold for frames */
+            --gold-pale: #DBC4A0;          /* Less saturated, softer gold for frames */
             --gold-dark: #8A6E30;
-            --bg-color: #ACD7E7;
-            --card-white: #FDFBF7;
-            --envelope-cream: #E8E2D2; /* Smooth Beige for envelope */
-            --envelope-color: var(--envelope-cream); 
-            --envelope-inner: #D8D2C2; /* Slightly darker inside */
-            /* --envelope-inner should match cream roughly for flap inners? Or match card pocket? */
-            /* Using cream for flap inner to look like same paper */
-            --flap-inner-color: var(--envelope-cream); 
-            --border-blue-gray: #b2ab90; /* Taupe/Beige */
+            --gold-shimmer-highlight: #FFF5D6;
+
+            /* --- 封筒配色 (Envelope Theme) --- */
+            --envelope-cream: #E8E2D2;     /* Smooth Beige for envelope */
+            --envelope-color: var(--envelope-cream);
+            --envelope-inner: #D8D2C2;     /* Slightly darker inside */
+            --flap-inner-color: var(--envelope-cream);
+            --envelope-signature-color: var(--gold-dark);
+
+            /* --- レイアウト・枠サイズ (Layout & Borders) --- */
             --border-width: 6px;
             --border-inset: 12px;
             --inner-margin: 15px;
@@ -35,6 +47,9 @@
             /* Radius Logic */
             --gold-radius: 25px; /* The radius of the gold border cut */
             --white-cut-radius: calc(var(--gold-radius) - var(--gold-paper-gap));
+
+            /* --- 画像設定 (Image Aspect Ratio - 差し替え画像に合わせて調整) --- */
+            --image-half-aspect-ratio: 989 / 512;
             
             /* Paper Texture (SVG Noise) */
 --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 700' width='700' height='700' opacity='0.3'%3E%3Cdefs%3E%3Cfilter id='nnnoise-filter' x='-20%25' y='-20%25' width='140%25' height='140%25' filterUnits='objectBoundingBox' primitiveUnits='userSpaceOnUse' color-interpolation-filters='linearRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.1' numOctaves='4' seed='15' stitchTiles='stitch' x='0%25' y='0%25' width='100%25' height='100%25' result='turbulence'/%3E%3CfeSpecularLighting surfaceScale='6' specularConstant='2.3' specularExponent='20' lighting-color='%238b572a' x='0%25' y='0%25' width='100%25' height='100%25' in='turbulence' result='specularLighting'%3E%3CfeDistantLight azimuth='3' elevation='181'/%3E%3C/feSpecularLighting%3E%3CfeColorMatrix type='saturate' values='0' x='0%25' y='0%25' width='100%25' height='100%25' in='specularLighting' result='colormatrix'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%238b572a' filter='url(%23nnnoise-filter)'/%3E%3C/svg%3E");        
@@ -282,7 +297,7 @@
             text-align: center;
             font-family: 'Great Vibes', cursive;
             font-size: 1.2rem;
-            color: #8A6E30; /* Dark Gold */
+            color: var(--envelope-signature-color);
             z-index: 15;
             pointer-events: none;
             opacity: 0.8;
@@ -294,7 +309,6 @@
             width: min(85vw, 470px);
             height: min(56vw, 310px); /* Slightly smaller than envelope */
             left: 50%;
-            bottom: 5px;
             bottom: 5px;
             transform: translateX(-50%) translateZ(-5px);
             transform-style: preserve-3d;
@@ -518,7 +532,6 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            width: 100%;
             padding-bottom: 5px;
             position: relative;
             z-index: 1; /* Ensure above white paper */
@@ -709,7 +722,7 @@
                 120deg, 
                 var(--gold-dark) 0%, 
                 var(--gold) 35%, 
-                #FFF5D6 50%, 
+                var(--gold-shimmer-highlight) 50%, 
                 var(--gold) 65%, 
                 var(--gold-dark) 100%
             );
@@ -726,7 +739,7 @@
                 120deg, 
                 var(--gold-dark) 0%, 
                 var(--gold) 35%, 
-                #FFF5D6 50%, 
+                var(--gold-shimmer-highlight) 50%, 
                 var(--gold) 65%, 
                 var(--gold-dark) 100%
             );
@@ -766,7 +779,7 @@
             /* Reverted to WIDTH based sizing to ensure exact match between top and bottom halves */
             /* Using width ensures both halves calculate identical dimensions regardless of container height variations */
             width: min(48vw, 250px);
-            aspect-ratio: 989 / 512;
+            aspect-ratio: var(--image-half-aspect-ratio);
             height: auto;
             
             /* Backup max-width */
@@ -853,7 +866,7 @@
         .message-text {
             font-family: 'Noto Serif JP', serif;
             font-size: clamp(0.38rem, 1.2vw, 0.6rem);
-            color: #555;
+            color: var(--message-text-color);
             text-align: center;
             width: 90%; 
             line-height: 1.6;
@@ -909,7 +922,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: #882426; 
+            background: var(--intro-bg-color);
             backdrop-filter: blur(5px);
             transition: opacity 1s;
         }
@@ -1031,18 +1044,19 @@
                         
                         <!-- Image Bottom Half -->
                         <div class="framed-image-half bottom">
-                             <!-- ここに下半分用画像(989x512)のパスを指定してください -->
+                             <!-- TODO(2027): 下半分用画像に差し替え（現行: 989x512） -->
                              <img src="img_02.png" alt="Architecture Sketch Bottom">
                         </div>
 
                         <!-- Text Wrapper for centering -->
                         <div class="text-area-bottom">
+                            <!-- TODO(2027): メッセージ本文を2027年版に差し替え -->
                             <p class="message-text">
                                1961年、芦原義信と初子は叔父の藤田嗣治のパリのアトリエを訪れました。<br>
     その際、太郎は叔父へ東京タワーの絵を描いて贈り、作品を交換するかたちで、<br>
     本作をプレゼントされました。
     <span style="display: block; margin-top: 15px;">
-        2026年が穏やかで輝きに満ちた1年になりますよう<br>
+        2027年が穏やかで輝きに満ちた1年になりますよう<br>
         心よりお祈りいたします。
     </span>
                             </p>
@@ -1091,7 +1105,7 @@
 
                             <!-- Image Top Half -->
                             <div class="framed-image-half top">
-                                <!-- ここに上半分用画像(989x512)のパスを指定してください -->
+                                <!-- TODO(2027): 上半分用画像に差し替え（現行: 989x512） -->
                                 <img src="img_01.png" alt="Architecture Sketch Top">
                             </div>
                         </div>
@@ -1350,7 +1364,7 @@
             isCardOpen = !isCardOpen;
             if (isCardOpen) {
                 cardContainer.classList.add('card-open');
-                playChime();
+                if (typeof playChime === 'function') playChime();
             } else {
                 cardContainer.classList.remove('card-open');
             }
