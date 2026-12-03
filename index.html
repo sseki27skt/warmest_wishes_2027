@@ -2,14 +2,24 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Season's Greetings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Season's Greetings 2027</title>
+    <meta name="description" content="Season's Greetings 2027 — Taro Ashihara / Yuki Ashihara">
+    <!-- OGP / SNS Share Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Season's Greetings 2027">
+    <meta property="og:description" content="Warmest Wishes for 2027 — Taro Ashihara / Yuki Ashihara">
+    <meta property="og:url" content="https://taroashihara.github.io/warmest_wishes_2027/">
+    <!-- TODO(2027): 2027年版画像確定後に og:image（推奨 1200x630）を設定 -->
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23882426'/%3E%3Cpath d='M12 20h40v24H12z' fill='%23FDFBF7' stroke='%23C5A059' stroke-width='2'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%23C5A059' stroke-width='2'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23C5A059'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
+    <!-- Google Fonts (unused Italianno removed) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:opsz,wght@6..96,400..900&family=Cormorant+Garamond&family=Cinzel:wght@400;600&family=Great+Vibes&family=Italianno&family=Noto+Serif+JP:wght@300;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:opsz,wght@6..96,400..900&family=Cormorant+Garamond&family=Cinzel:wght@400;600&family=Great+Vibes&family=Noto+Serif+JP:wght@300;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     
     <style>
         /* Base Settings */
@@ -669,17 +679,6 @@
             width: 100%; height: 100%; object-fit: contain;
         }
 
-        .signatures {
-            position: absolute;
-            bottom: 30px;
-            right: 30px;
-            text-align: right;
-            font-family: 'Great Vibes', cursive;
-            font-size: clamp(1.2rem, 3vw, 2rem);
-            color: var(--gold-dark);
-            line-height: 1.2;
-        }
-
         .front-content-wrapper {
             display: flex;
             flex-direction: column;
@@ -698,14 +697,6 @@
             line-height: 1.1; /* Tighter line height */
         }
 
-        .separator-line {
-            width: 360px; /* Short elegant line */
-            height: 1px;
-            background-color: var(--gold-dark);
-            margin: 2px 0; /* Tighter spacing */
-            opacity: 0.7;
-        }
-
         /* --- Shimmer Animation --- */
         @keyframes shimmer {
             0% {
@@ -717,6 +708,18 @@
         }
 
         .card-text-main {
+            font-family: 'Bodoni Moda SC', serif;
+            font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+            white-space: nowrap;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            line-height: 1.15;
+            padding-bottom: 5px; /* Add breathing room for descenders */
+            margin-bottom: -5px; /* Pull content back up to maintain compact look */
+            margin-top: 0;
+            display: block;
+
             /* Text Shimmer Effect */
             background: linear-gradient(
                 120deg, 
@@ -727,13 +730,19 @@
                 var(--gold-dark) 100%
             );
             background-size: 200% auto;
-            color: transparent; /* Make text transparent to show background */
+            color: transparent;
             -webkit-background-clip: text;
             background-clip: text;
-            animation: shimmer 12s linear infinite; /* Slower, more relaxed speed */
+            animation: shimmer 12s linear infinite;
         }
-        
+
         .separator-line {
+            height: 1px;
+            width: 90%;
+            max-width: 360px;
+            margin: 2px 0;
+            opacity: 1;
+
             /* Line Shimmer Effect */
             background: linear-gradient(
                 120deg, 
@@ -744,31 +753,7 @@
                 var(--gold-dark) 100%
             );
             background-size: 200% auto;
-            /* No need for clip text on div line */
             animation: shimmer 12s linear infinite;
-            opacity: 1; /* Remove opacity to let shimmer show full brightness */
-            
-            /* Responsive Width */
-            width: 90%; /* Adapt to container width */
-            max-width: 360px; /* Cap at elegant length */
-        }
-
-        .card-text-main {
-            font-family: 'Bodoni Moda SC', serif;
-            /* Adjusted size for single line */
-            font-size: clamp(1.2rem, 3.5vw, 2.2rem);
-            white-space: nowrap; 
-            /* color property is overridden by background-clip logic above */
-            text-align: center;
-            font-weight: 400;
-            letter-spacing: 0.05em;
-            
-            /* Fix clipping: Italianno has long descenders */
-            line-height: 1.15; 
-            padding-bottom: 5px; /* Add breathing room for descenders */
-            margin-bottom: -5px; /* Pull content back up to maintain compact look */
-            margin-top: 0;
-            display: block; /* Ensure block layout for proper height calc */
         }
 
         /* --- Split Image Logic (Relative Layout) --- */
@@ -940,37 +925,6 @@
             text-align: center;
         }
 
-
-
-        .btn-open {
-            padding: 12px 40px;
-            border: 1px solid var(--gold);
-            background: rgba(197, 160, 89, 0.2);
-            color: var(--gold);
-            font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-        .btn-open:hover {
-            background: var(--gold);
-            color: #000;
-            box-shadow: 0 0 20px var(--gold-dark);
-        }
-
-        .sound-toggle {
-            margin-top: 20px;
-            color: rgba(255,255,255,0.6);
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        
         #login-btn:hover {
             background-color: #ffffff !important;
             color: var(--gold) !important;
@@ -1123,8 +1077,6 @@
                     
                     <!-- Diagonal Seam Lines REMOVED as per user request -->
                     <!-- <path class="envelope-lines" d="M 0 330 L 250 165 M 500 330 L 250 165" vector-effect="non-scaling-stroke"></path> -->
-                    
-                    <image href="" width="100%" height="100%" preserveAspectRatio="none" style="mix-blend-mode: multiply; opacity: 0.3; pointer-events: none;" /> 
                 </svg>
                 
                 <div class="envelope-signatures">
@@ -1424,22 +1376,36 @@
             }
         }
 
+        let snowAnimId = null;
+
         function initSnow() {
             resize();
-            for (let i = 0; i < 100; i++) {
+            const isMobile = window.innerWidth < 768;
+            const particleCount = isMobile ? 50 : 100;
+            for (let i = 0; i < particleCount; i++) {
                 particles.push(new Particle());
             }
             animateSnow();
         }
 
         function animateSnow() {
+            if (document.hidden) {
+                snowAnimId = null;
+                return;
+            }
             ctx.clearRect(0, 0, width, height);
             particles.forEach(p => {
                 p.update();
                 p.draw();
             });
-            requestAnimationFrame(animateSnow);
+            snowAnimId = requestAnimationFrame(animateSnow);
         }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && snowAnimId === null) {
+                animateSnow();
+            }
+        });
 
         window.addEventListener('resize', resize);
         initSnow();
