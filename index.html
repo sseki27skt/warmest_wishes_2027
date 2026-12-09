@@ -50,8 +50,8 @@
 
             /* --- レスポンシブ基準サイズ (B案: 縦長絵画向け・幅と高さの両制約で自動調整) --- */
             --card-aspect: 1.30; /* 片面の 幅 / 高さ（見開き全体で約 0.65、絵画比率 0.69 に調和） */
-            --card-h: min(45vh, calc(86vw / var(--card-aspect)), 360px);
-            --card-h: min(45dvh, calc(86dvw / var(--card-aspect)), 360px);
+            --card-h: min(45vh, calc(86vw / var(--card-aspect)), 650px);
+            --card-h: min(45dvh, calc(86dvw / var(--card-aspect)), 650px);
             --card-w: calc(var(--card-h) * var(--card-aspect));
             --envelope-scale: 1.064;
             --envelope-w: calc(var(--card-w) * var(--envelope-scale));
