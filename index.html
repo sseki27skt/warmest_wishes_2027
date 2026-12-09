@@ -48,18 +48,30 @@
             --flap-inner-color: var(--envelope-cream);
             --envelope-signature-color: var(--gold-dark);
 
-            /* --- レイアウト・枠サイズ (Layout & Borders) --- */
-            --border-width: 6px;
-            --border-inset: 12px;
-            --inner-margin: 15px;
-            --gold-paper-gap: 5px; /* Gap between white paper and gold border */
+            /* --- レスポンシブ基準サイズ (B案: 縦長絵画向け・幅と高さの両制約で自動調整) --- */
+            --card-aspect: 1.30; /* 片面の 幅 / 高さ（見開き全体で約 0.65、絵画比率 0.69 に調和） */
+            --card-h: min(45vh, calc(86vw / var(--card-aspect)), 360px);
+            --card-h: min(45dvh, calc(86dvw / var(--card-aspect)), 360px);
+            --card-w: calc(var(--card-h) * var(--card-aspect));
+            --envelope-scale: 1.064;
+            --envelope-w: calc(var(--card-w) * var(--envelope-scale));
+            --envelope-h: calc(var(--card-h) * var(--envelope-scale));
+
+            /* --- レイアウト・枠サイズ (すべて --card-h に連動し全環境で相似スケーリング) --- */
+            --border-width: max(3px, calc(var(--card-h) * 0.018));
+            --border-inset: calc(var(--card-h) * 0.035);
+            --inner-margin: calc(var(--card-h) * 0.044);
+            --gold-paper-gap: calc(var(--card-h) * 0.015); /* Gap between white paper and gold border */
             
             /* Radius Logic */
-            --gold-radius: 25px; /* The radius of the gold border cut */
+            --gold-radius: calc(var(--card-h) * 0.072); /* The radius of the gold border cut */
             --white-cut-radius: calc(var(--gold-radius) - var(--gold-paper-gap));
 
-            /* --- 画像設定 (Image Aspect Ratio - 差し替え画像に合わせて調整) --- */
-            --image-half-aspect-ratio: 989 / 512;
+            /* --- 画像設定 (2027年版: 1000x1442 を中央分割 -> 各 1000x721) --- */
+            --image-half-aspect-ratio: 1000 / 721;
+            --img-half-h: calc(var(--card-h) * 0.54);
+            --frame-pad: calc(var(--card-h) * 0.028);
+            --frame-border: max(1px, calc(var(--card-h) * 0.0055));
             
             /* Paper Texture (SVG Noise) */
 --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 700' width='700' height='700' opacity='0.3'%3E%3Cdefs%3E%3Cfilter id='nnnoise-filter' x='-20%25' y='-20%25' width='140%25' height='140%25' filterUnits='objectBoundingBox' primitiveUnits='userSpaceOnUse' color-interpolation-filters='linearRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.1' numOctaves='4' seed='15' stitchTiles='stitch' x='0%25' y='0%25' width='100%25' height='100%25' result='turbulence'/%3E%3CfeSpecularLighting surfaceScale='6' specularConstant='2.3' specularExponent='20' lighting-color='%238b572a' x='0%25' y='0%25' width='100%25' height='100%25' in='turbulence' result='specularLighting'%3E%3CfeDistantLight azimuth='3' elevation='181'/%3E%3C/feSpecularLighting%3E%3CfeColorMatrix type='saturate' values='0' x='0%25' y='0%25' width='100%25' height='100%25' in='specularLighting' result='colormatrix'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='%238b572a' filter='url(%23nnnoise-filter)'/%3E%3C/svg%3E");        
@@ -120,8 +132,8 @@
         /* --- Envelope Styles --- */
         .envelope-wrapper {
             position: absolute;
-            width: min(90vw, 500px);
-            height: min(60vw, 330px); /* 3:2 Aspect Ratio */
+            width: var(--envelope-w);
+            height: var(--envelope-h);
             transform-style: preserve-3d;
             transition: transform 2.5s cubic-bezier(0.25, 0.8, 0.25, 1); /* Slower fly-in */
             opacity: 0;
@@ -238,11 +250,11 @@
             /* Container for Seal */
         .envelope-seal {
             position: absolute;
-            bottom: -25px; /* Hang off the bottom tip of the flap */
+            bottom: calc(var(--envelope-h) * -0.068); /* Hang off the bottom tip of the flap */
             left: 50%;
             transform: translateX(-50%);
-            width: 80px; /* Slightly larger for organic feel */
-            height: 80px;
+            width: calc(var(--envelope-h) * 0.22); /* Scales proportionally with envelope */
+            height: calc(var(--envelope-h) * 0.22);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -302,11 +314,11 @@
         /* Back Signatures */
         .envelope-signatures {
             position: absolute;
-            bottom: 20px;
+            bottom: calc(var(--envelope-h) * 0.055);
             width: 100%;
             text-align: center;
             font-family: 'Great Vibes', cursive;
-            font-size: 1.2rem;
+            font-size: calc(var(--envelope-w) * 0.038);
             color: var(--envelope-signature-color);
             z-index: 15;
             pointer-events: none;
@@ -316,10 +328,10 @@
         /* --- Card Styles --- */
         .card-container {
             position: absolute;
-            width: min(85vw, 470px);
-            height: min(56vw, 310px); /* Slightly smaller than envelope */
+            width: var(--card-w);
+            height: var(--card-h); /* Slightly smaller than envelope */
             left: 50%;
-            bottom: 5px;
+            bottom: calc(var(--envelope-h) * 0.015);
             transform: translateX(-50%) translateZ(-5px);
             transform-style: preserve-3d;
             will-change: transform;
@@ -392,7 +404,8 @@
         }
         
         .card-container.card-open .card-upper {
-            transform: rotateX(180deg); /* Fully open to 180 degrees */
+            /* Shift 1px down onto lower card when fully open to seal subpixel hinge seams */
+            transform: translateY(1px) rotateX(180deg);
         }
 
         /* When card opens, shift the whole container down smoothly */
@@ -445,14 +458,15 @@
             /* Align content to start (top) */
             justify-content: flex-start;
             
-            /* Fixed padding from top to position Happy Holidays closer to edge */
-            padding-top: 25px; 
+            /* Proportional padding from top to keep header balanced */
+            padding-top: calc(var(--card-h) * 0.065); 
             
             align-items: center;
             box-shadow: none; /* Remove shadow to blend with lower part at hinge */
             
-            /* Hinge Fix: Extend slightly to overlap lower card and hide gap */
-            height: 100.5%; 
+            /* Match lower card height cleanly; hinge overlap handled by .card-upper when open */
+            top: 0;
+            height: 100%; 
             
             /* Reset padding to allow margin auto to work for centering */
             padding-bottom: 0;
@@ -498,8 +512,8 @@
             /* Align content to end (bottom) */
             justify-content: flex-end;
             
-            /* Fixed padding from bottom to position message closer to edge */
-            padding-bottom: 30px;
+            /* Proportional padding from bottom to keep message balanced */
+            padding-bottom: calc(var(--card-h) * 0.070);
             
             align-items: center;
             /* border: 1px solid #ddd; <- Removed border to prevent seam line */
@@ -580,7 +594,7 @@
             
             /* Settings */
             --b: 1px; /* Thinner for double line */
-            --gap: 3px; /* Gap between lines */
+            --gap: max(2px, calc(var(--card-h) * 0.009)); /* Gap between lines */
             --r: var(--gold-radius); 
             --color: var(--gold);
             
@@ -665,10 +679,10 @@
 
         .stamp-placeholder {
             position: absolute;
-            top: 25px;
-            right: 25px;
-            width: min(18vw, 80px);
-            height: min(22vw, 95px);
+            top: calc(var(--card-h) * 0.075);
+            right: calc(var(--card-w) * 0.055);
+            width: calc(var(--card-w) * 0.165);
+            height: calc(var(--card-h) * 0.27);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -684,13 +698,13 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px; /* Close gap completely to control with margins/line-height */
+            gap: calc(var(--card-h) * 0.006);
             z-index: 10;
         }
 
         .front-signatures {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(0.3rem, 1.3vw, 0.8rem); /* Slightly smaller for balance */
+            font-size: calc(var(--card-w) * 0.027);
             color: var(--gold-dark);
             letter-spacing: 0.1em;
             text-transform: none;
@@ -709,14 +723,14 @@
 
         .card-text-main {
             font-family: 'Bodoni Moda SC', serif;
-            font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+            font-size: calc(var(--card-w) * 0.072);
             white-space: nowrap;
             text-align: center;
             font-weight: 400;
             letter-spacing: 0.05em;
             line-height: 1.15;
-            padding-bottom: 5px; /* Add breathing room for descenders */
-            margin-bottom: -5px; /* Pull content back up to maintain compact look */
+            padding-bottom: calc(var(--card-h) * 0.014); /* Add breathing room for descenders */
+            margin-bottom: calc(var(--card-h) * -0.014); /* Pull content back up to maintain compact look */
             margin-top: 0;
             display: block;
 
@@ -739,8 +753,8 @@
         .separator-line {
             height: 1px;
             width: 90%;
-            max-width: 360px;
-            margin: 2px 0;
+            max-width: calc(var(--card-w) * 0.78);
+            margin: calc(var(--card-h) * 0.006) 0;
             opacity: 1;
 
             /* Line Shimmer Effect */
@@ -756,42 +770,39 @@
             animation: shimmer 12s linear infinite;
         }
 
-        /* --- Split Image Logic (Relative Layout) --- */
+        /* --- Split Image Logic (No-Crop, Exact Aspect Ratio) --- */
         .framed-image-half {
-            position: relative; /* Changed from absolute to relative */
-            flex-shrink: 0; /* Prevent shrinking */
-            
-            /* Reverted to WIDTH based sizing to ensure exact match between top and bottom halves */
-            /* Using width ensures both halves calculate identical dimensions regardless of container height variations */
-            width: min(48vw, 250px);
-            aspect-ratio: var(--image-half-aspect-ratio);
+            position: relative;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: fit-content;
+            max-width: calc(100% - (var(--inner-margin) + var(--gold-paper-gap)) * 2 - 12px);
             height: auto;
-            
-            /* Backup max-width */
-            max-width: 90%;
 
             background-color: var(--card-white);
             box-sizing: border-box;
-            overflow: hidden;
             z-index: 10;
         }
 
         .framed-image-half img {
             position: relative;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: var(--img-half-h);
+            width: auto;
+            aspect-ratio: var(--image-half-aspect-ratio);
+            object-fit: fill; /* Exact intrinsic ratio with zero subpixel letterbox gaps at the fold */
             display: block;
-            background-color: #fff;
-            box-sizing: border-box;
+            background-color: transparent;
+            box-sizing: content-box; /* Preserve exact artwork aspect ratio inside inner border */
         }
 
         /* Top Half */
         .framed-image-half.top {
-            padding: 12px 12px 0 12px;
-            border-top: 2px solid rgba(0,0,0,0.15); 
-            border-left: 2px solid rgba(0,0,0,0.15); 
-            border-right: 2px solid #ffffff; 
+            padding: var(--frame-pad) var(--frame-pad) 0 var(--frame-pad);
+            border-top: var(--frame-border) solid rgba(0,0,0,0.15); 
+            border-left: var(--frame-border) solid rgba(0,0,0,0.15); 
+            border-right: var(--frame-border) solid #ffffff; 
             border-bottom: none;
             box-shadow: inset 1px 1px 3px rgba(0,0,0,0.1); 
             
@@ -808,10 +819,10 @@
 
         /* Bottom Half */
         .framed-image-half.bottom {
-            padding: 0 12px 12px 12px;
-            border-bottom: 2px solid #ffffff; 
-            border-left: 2px solid rgba(0,0,0,0.15); 
-            border-right: 2px solid #ffffff; 
+            padding: 0 var(--frame-pad) var(--frame-pad) var(--frame-pad);
+            border-bottom: var(--frame-border) solid #ffffff; 
+            border-left: var(--frame-border) solid rgba(0,0,0,0.15); 
+            border-right: var(--frame-border) solid #ffffff; 
             border-top: none;
             box-shadow: inset 1px 0px 3px rgba(0,0,0,0.1); 
             
@@ -823,6 +834,7 @@
             border-bottom: 1px solid #ffffff; 
             border-right: 1px solid #ffffff;
             border-left: 1px solid rgba(0,0,0,0.2); 
+            border-top: none;
             background: var(--card-white);
         }
 
@@ -850,38 +862,21 @@
         /* Message Text Specific Styling */
         .message-text {
             font-family: 'Noto Serif JP', serif;
-            font-size: clamp(0.38rem, 1.2vw, 0.6rem);
+            font-size: calc(var(--card-w) * 0.0215);
             color: var(--message-text-color);
             text-align: center;
-            width: 90%; 
-            line-height: 1.6;
+            width: 84%;
+            line-height: 1.55;
             font-feature-settings: "palt";
-            letter-spacing: -0.05em;
+            letter-spacing: -0.04em;
             word-break: keep-all;
             overflow-wrap: normal;
             margin: 0; /* Handled by flex container */
         }
 
-        /* Media query for smaller devices */
-        @media (max-width: 400px) {
-            /* Shrink image slightly on very small screens to ensure text doesn't overlap */
-            /* Using Width based sizing here as well */
-            .framed-image-half {
-                width: min(44vw, 220px);
-                /* Height auto calculated by aspect-ratio */
-            }
-            
-            .face-back {
-                padding-top: 30px; 
-            }
-            
-            .card-lower {
-                padding-bottom: 35px; 
-            }
-            
-            .message-text {
-                line-height: 1.4;
-            }
+        .message-greeting {
+            display: block;
+            margin-top: calc(var(--card-h) * 0.032);
         }
 
         /* Snow Canvas */
@@ -998,8 +993,7 @@
                         
                         <!-- Image Bottom Half -->
                         <div class="framed-image-half bottom">
-                             <!-- TODO(2027): 下半分用画像に差し替え（現行: 989x512） -->
-                             <img src="img_02.png" alt="Architecture Sketch Bottom">
+                             <img src="img_2027_bottom.webp" width="1000" height="721" alt="Léonard Foujita Artwork Bottom">
                         </div>
 
                         <!-- Text Wrapper for centering -->
@@ -1009,7 +1003,7 @@
                                1961年、芦原義信と初子は叔父の藤田嗣治のパリのアトリエを訪れました。<br>
     その際、太郎は叔父へ東京タワーの絵を描いて贈り、作品を交換するかたちで、<br>
     本作をプレゼントされました。
-    <span style="display: block; margin-top: 15px;">
+    <span class="message-greeting">
         2027年が穏やかで輝きに満ちた1年になりますよう<br>
         心よりお祈りいたします。
     </span>
@@ -1059,8 +1053,7 @@
 
                             <!-- Image Top Half -->
                             <div class="framed-image-half top">
-                                <!-- TODO(2027): 上半分用画像に差し替え（現行: 989x512） -->
-                                <img src="img_01.png" alt="Architecture Sketch Top">
+                                <img src="img_2027_top.webp" width="1000" height="721" alt="Léonard Foujita Artwork Top">
                             </div>
                         </div>
                     </div>
@@ -1124,8 +1117,8 @@
         // --- Preload Assets ---
         function preloadAssets() {
             const assets = [
-                'img_01.png', 
-                'img_02.png', 
+                'img_2027_top.webp', 
+                'img_2027_bottom.webp', 
                 '切手.png',
                 'stamp.png',
                 'snowflakes-fall.mp3' // Preload audio too
